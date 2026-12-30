@@ -2,6 +2,11 @@
 
 All notable changes to ZigXNG. The reasons for them are in `docs/DECISIONS.md`.
 
+## Unreleased
+
+### Platforms
+- ZigXNG builds and runs natively on Linux ARM64 (aarch64), such as a Raspberry Pi. Releases will include a `linux-arm64` binary for glibc 2.17 or later. Thanks to @eitaar (#3).
+
 ## 0.1.1 (2026-12-28)
 
 ### Care for the engines
