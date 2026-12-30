@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # ZigXNG と Zrawl をリリース版でビルドし、手元のリサーチスタックに置く。
 # 今あるほかのコマンド(rustxng、rustscrapling など)には触れない。
-#   scripts/deploy-local            両方を置く
-#   scripts/deploy-local zigxng     片方だけを置く
+#   STACK_BIN=/path/to/bin scripts/deploy-local            両方を置く
+#   STACK_BIN=/path/to/bin scripts/deploy-local zigxng     片方だけを置く
 # 前の版は <名前>.bak に残る。戻すときは <名前>.bak を <名前> に置く。
-# 環境変数: STACK_BIN(既定 ~/services/research-stack/bin)、ZRAWL_DIR(既定は隣の zrawl)
+# 環境変数: STACK_BIN(必須: 配備先の bin ディレクトリ)、ZRAWL_DIR(既定は隣の zrawl)
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 zrawl="$(cd "${ZRAWL_DIR:-$root/../zrawl}" && pwd)"
-bin="${STACK_BIN:-$HOME/services/research-stack/bin}"
+bin="${STACK_BIN:?STACK_BIN に配備先のディレクトリを指定してください}"
 [ -d "$bin" ] || { echo "deploy-local: 置き場所がない: $bin" >&2; exit 1; }
 
 deploy() { # 名前 リポジトリ ビルドする場所
