@@ -53,7 +53,7 @@ Windows では zip を展開し、`zigxng.exe` と `libcurl-impersonate.dll` を
 
 ### ソースからビルドする
 
-Linux x86_64 では次の環境が必要です。
+Linux x86_64 と arm64（aarch64）では次の環境が必要です。
 
 - Zig 0.17.1（`zig` で呼び出せること）
 - `git`、`curl`、`cmake`、`make`、`cc`、`ninja`、`perl`、`patch`、`unzip`、`bzip2`、`openssl`、`flock`、`nm`、`objcopy`
