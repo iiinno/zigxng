@@ -26,7 +26,7 @@ const quickjs_sources = [_][]const u8{ "quickjs.c", "dtoa.c", "libregexp.c", "li
 const quickjs_flags = [_][]const u8{ "-Os", "-D_GNU_SOURCE", "-funsigned-char" };
 
 const portable_target: std.Target.Query = .{
-    .cpu_arch = .x86_64,
+    .cpu_arch = @import("builtin").cpu.arch,
     .os_tag = .linux,
     .abi = .gnu,
     .glibc_version = .{ .major = 2, .minor = 17, .patch = 0 },

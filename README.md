@@ -53,7 +53,7 @@ The programs are not signed. If macOS refuses to open one that you downloaded wi
 
 ### Build from source
 
-On Linux x86_64 you need:
+On Linux x86_64 or arm64 (aarch64) you need:
 
 - Zig 0.17.1, as `zig` in your `PATH`
 - `git`, `curl`, `cmake`, `make`, `cc`, `ninja`, `perl`, `patch`, `unzip`, `bzip2`, `openssl`, `flock`, `nm` and `objcopy`
