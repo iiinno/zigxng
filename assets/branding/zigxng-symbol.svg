@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">ZigXNG</title>
+  <rect x="0" y="0" width="64" height="64" fill="#FF6416"/>
+  <path fill="#24110A" d="M12 4h48v8H12zM36 16h24v8H36zM20 28h24v8H20zM4 40h24v8H4zM4 52h48v8H4z"/>
+</svg>
