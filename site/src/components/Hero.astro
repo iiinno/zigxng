@@ -165,24 +165,34 @@ const queries = ['sqlite write-ahead logging checkpoint', '確定申告 医療�
     .after .short :is(.out > *, .host) { opacity: 1; transition-delay: calc(var(--wait) + 480ms); }
   }
 
+  /* クエリ 3 つが 1 行に入らない幅。日付とボタンを上の行へ上げ、クエリに全幅を渡す */
+  @media (min-width: 961px) and (max-width: 1200px) {
+    .tools { grid-template-columns: 1fr auto auto; }
+    .queries { grid-area: 1 / 1 / 2 / -1; }
+    .queries legend, .ran { line-height: 44px; }
+    #merge { grid-column: 3; align-self: start; }
+  }
+
   /* 狭い画面では、題名を帯の外に出す。帯の端が題名の途中を横切らない */
   @media (max-width: 960px) {
+    h1:lang(ja) { line-height: 1.24; }
     h1:lang(en) { font-size: clamp(1.625rem, 8.8cqw, 4rem); line-height: 1.06; }
     .lead-row { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); }
     .lead { font-size: var(--t-0); }
     .actions { justify-content: flex-start; }
     .tools, .js .tools { display: flex; flex-wrap: wrap; gap: var(--s-3); }
     .queries { flex: 1 1 100%; }
-    .q { padding: 0 var(--s-3); font-size: .875rem; }
+    .q { padding: 0 var(--s-3); }
     .ran, .js .ran { flex: 1 1 7em; align-self: center; text-align: left; line-height: 1.4; font-size: .875rem; }
     #merge { min-width: 9em; padding-inline: var(--s-3); }
     .rows { --row: 28px; --full: 1; --chip: 11em; --step: calc((100cqw - var(--edge)) * .068); gap: var(--s-3); }
-    .row { height: 74px; font-size: .875rem; }
+    .row { height: 80px; font-size: .875rem; }
     .chip, .sum { inset: 0 auto auto 0; height: var(--row); gap: var(--s-3); padding-inline: var(--s-3); }
     .chip > span, .in, .host { display: none; }
     .from { display: none; }
     .out, .short .out { display: block; opacity: 1; position: absolute; inset: calc(var(--row) + 3px) var(--gutter) 0 0; line-height: 1.5; }
     .out > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .out b { font-size: 1rem; }
     .miss { height: var(--row); padding-inline: var(--s-3); gap: var(--s-3); }
     .row:nth-child(n+6):not(.miss) { display: none; }
   }

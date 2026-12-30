@@ -25,7 +25,7 @@ const ranks = top.engines
 </section>
 
 <style>
-  .rank { overflow: clip; padding-block: var(--s-10); }
+  .rank { overflow: clip; padding-block: var(--sec); }
   .stage { --step: calc((100cqw - var(--edge)) * .078); }
   .text { position: relative; z-index: 1; padding-left: var(--edge); }
   .ranks { display: grid; gap: 20px; }
@@ -40,13 +40,12 @@ const ranks = top.engines
     .text { display: grid; grid-template-columns: var(--split); gap: var(--s-4) var(--s-8); align-items: end; padding-right: var(--edge); margin-bottom: var(--s-8); }
   }
   @media (max-width: 960px) {
-    .rank { padding-block: var(--s-9); }
     .stage { --step: calc((100cqw - var(--edge)) * .075); }
     .text { padding-right: var(--edge); margin-bottom: var(--s-6); }
     .body { margin-top: var(--s-4); }
     .ranks { gap: 14px; }
     .ranks p { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; height: 64px; padding-inline: var(--s-3); font-size: var(--t-0); }
-    .axis { font-size: .8125rem; margin-block: var(--s-3) var(--s-2); }
+    .axis { font-size: var(--t-s); margin-block: var(--s-3) var(--s-2); }
     .one { flex-direction: column; align-items: flex-start; gap: var(--s-2); padding: var(--s-5) var(--s-5) var(--s-5) var(--s-3); font-size: var(--t-1); }
     .one b { font-size: var(--t-3); }
   }

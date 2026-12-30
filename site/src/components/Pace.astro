@@ -29,7 +29,7 @@ const blockedAt = 42;
 </section>
 
 <style>
-  .pace { padding-block: var(--s-10) var(--s-8); overflow: clip; }
+  .pace { padding-block: var(--sec) var(--s-8); overflow: clip; }
   .head { display: grid; grid-template-columns: var(--split-r); gap: var(--s-4) var(--s-8); }
   .time { --who: 8rem; --mark: 80px; --no: 144px; --run: calc(100cqw - 2 * var(--edge) - var(--who) - var(--mark)); position: relative; display: grid; gap: 14px; margin: var(--s-8) 0 0 var(--edge); padding-bottom: var(--s-7); font-weight: 650; }
   .lane { display: grid; grid-template-columns: var(--who) minmax(0, 1fr); align-items: center; height: 64px; }
@@ -37,15 +37,17 @@ const blockedAt = 42;
   .line { position: relative; height: 100%; }
   .mark { position: absolute; inset: 0 auto 0 calc(var(--run) * var(--at) / 100); display: grid; place-items: center; width: var(--mark); background: var(--ink); color: var(--paper); }
   .no { width: var(--no); background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-  .rest { position: absolute; left: calc(var(--who) + var(--run) * .42 + var(--no)); right: calc(var(--edge) + var(--run) * .2 + var(--mark)); top: 0; height: 142px; display: grid; place-items: center; font-size: var(--t-6); font-weight: 800; line-height: 1; white-space: nowrap; }
+  .rest { position: absolute; left: calc(var(--who) + var(--run) * .42 + var(--no)); right: calc(var(--edge) + var(--run) * .2 + var(--mark)); top: 0; height: 142px; display: grid; place-items: center; font-size: clamp(var(--t-4), 3.2cqw, var(--t-6)); font-weight: 800; line-height: 1; white-space: nowrap; }
   .axis { position: absolute; left: var(--who); right: 0; bottom: 0; padding-top: var(--s-2); border-top: 2px solid var(--ink); font-weight: 430; line-height: 1.5; }
   @media (max-width: 960px) {
-    .pace { padding-block: var(--s-9) var(--s-7); }
+    .pace { padding-bottom: var(--s-7); }
     .head { grid-template-columns: minmax(0, 1fr); }
     .time { --who: 0px; --mark: 38px; --no: 72px; margin-top: var(--s-6); gap: var(--s-3); font-size: .875rem; }
     .lane { display: block; height: auto; }
     .who { display: block; line-height: 1.8; }
     .line { height: 44px; }
-    .rest { top: 25px; height: 126px; font-size: var(--t-2); }
+    /* 1 段目のすき間には入らないので、2 段目の同じ時間の位置に置く */
+    .no code { font-stretch: 75%; }
+    .rest { top: auto; right: calc(var(--edge) + var(--run) * .095 + var(--mark)); bottom: calc(var(--s-7) + 1px); height: 44px; font-size: var(--t-2); }
   }
 </style>

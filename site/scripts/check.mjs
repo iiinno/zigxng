@@ -34,7 +34,7 @@ for (const [name, html] of Object.entries(pages)) {
     const url = new URL(ref, here);
     if (url.origin !== site.origin) {
       const inRepo = ref.split(`${site.repo}/blob/main/`)[1];
-      if (!ref.startsWith(site.repo)) report('知らない外部の参照', `${name} ${ref}`);
+      if (!ref.startsWith(site.repo) && ref !== site.portfolio) report('知らない外部の参照', `${name} ${ref}`);
       else if (inRepo && !fs.existsSync(path.join(root, '..', inRepo))) report('リポジトリにない文書へのリンク', `${name} ${inRepo}`);
     } else if (url.href.startsWith(site.partner)) continue;
     else if (!url.pathname.startsWith(site.base)) report('base の外へのリンク', `${name} ${ref}`);
@@ -71,7 +71,7 @@ for (const [name, html] of Object.entries(pages)) {
   if (missing.length) report('書体にない文字(scripts/fonts.sh を実行する)', `${name} ${missing.join('')}`);
 }
 
-// 4. 聞く相手の表が、いまの src/router.zig と同じか
+// 4. 検索先の表が、いまの src/router.zig と同じか
 const router = path.join(root, '../src/router.zig');
 if (fs.existsSync(router)) {
   const zig = fs.readFileSync(router, 'utf8');

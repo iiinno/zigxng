@@ -10,4 +10,5 @@ export const site = {
   base: `/${repo}/`,
   repo: `https://github.com/${owner}/${repo}`,
   partner: `${host}/${partnerRepo}/`,
+  portfolio: 'https://portfolio.inoino.workers.dev',
 };

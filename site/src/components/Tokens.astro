@@ -1,6 +1,6 @@
 ---
 interface Props { code: string }
 /** 「--オプション 値」や URL の語の途中で行が分かれないように、切ってよい所で分ける。 */
-const lines = Astro.props.code.split('\n').map((line) => line.split(/ (?=-)/).map((part) => part.split(/(?<=[^/:])(?=\/)/)));
+const lines = Astro.props.code.split('\n').map((line) => line.split(/ (?=-|https?:)/).map((part) => part.split(/(?<=[^/:])(?=\/)/)));
 ---
 <code translate="no">{lines.map((parts, i) => <Fragment>{i > 0 && '\n'}{parts.map((bits, k) => <Fragment>{k > 0 && ' '}<span>{bits.map((bit, b) => <Fragment>{b > 0 && <wbr />}{bit}</Fragment>)}</span></Fragment>)}</Fragment>)}</code>

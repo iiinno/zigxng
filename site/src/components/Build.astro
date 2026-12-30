@@ -10,7 +10,7 @@ const archive = 'zigxng-v0.1.1-linux-x86_64';
 const commands = [
   `curl -LO ${site.repo}/releases/download/v0.1.1/${archive}.tar.gz`,
   `tar xzf ${archive}.tar.gz\ncd ${archive}`,
-  './zigxng search "sqlite write-ahead logging" --format text',
+  './zigxng search "sqlite write-ahead logging" --text',
 ];
 const doc = (path: string) => `${site.repo}/blob/main/${path}`;
 const docs = [
@@ -37,18 +37,18 @@ const docs = [
 </section>
 
 <style>
-  .build { padding-block: var(--s-10); }
+  .build { padding-block: var(--sec); }
   .wrap { display: grid; grid-template-columns: var(--split-r); gap: var(--s-8); }
   .text > .body { margin-top: var(--s-5); }
   .needs { color: var(--text-2); }
   h3 { font-size: var(--t-1); font-weight: 700; line-height: 1.5; }
+  h3:lang(en) { line-height: 1.3; }
   .text h3 { margin-top: var(--s-7); }
   ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-top: var(--s-1); }
   ul .link { color: var(--kaki); }
   ol { display: grid; gap: var(--s-6); align-content: start; }
   ol h3 { margin-bottom: var(--s-3); }
   @media (max-width: 960px) {
-    .build { padding-block: var(--s-9); }
     .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
     .text h3 { margin-top: var(--s-6); }
   }

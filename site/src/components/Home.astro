@@ -67,7 +67,7 @@ const partner = site.partner + (lang === 'en' ? 'en/' : '');
   .nav { display: flex; align-items: center; gap: var(--s-6); min-height: 72px; }
   .logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
   .logo :global(svg) { display: block; height: 28px; width: auto; }
-  .link { padding-inline: var(--s-2); margin-inline: calc(-1 * var(--s-2)); white-space: nowrap; }
+  .link { white-space: nowrap; }
   @media (max-width: 960px) { .wide { display: none; } .nav { gap: var(--s-5); } }
   @media (max-width: 360px) { .nav { gap: var(--s-3); } .logo :global(svg) { height: 24px; } }
 </style>

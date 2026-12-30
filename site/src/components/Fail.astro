@@ -15,9 +15,9 @@ const t = copy[lang].fail;
 </section>
 
 <style>
-  .fail { padding-block: var(--s-10); overflow: clip; }
+  .fail { padding-block: var(--sec); overflow: clip; }
   .head { display: grid; grid-template-columns: var(--split); gap: var(--s-4) var(--s-8); align-items: end; }
-  dl { display: grid; gap: 26px; margin-top: var(--s-9); }
+  dl { display: grid; gap: var(--s-5); margin-top: var(--s-9); }
   dl > div { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); height: 128px; margin-left: var(--edge); margin-right: -4px; padding-inline: var(--s-6) calc(var(--edge) + 4px); box-shadow: inset 0 0 0 2px var(--paper); }
   dl > div:nth-child(2) { margin-left: calc(var(--edge) + 8.5cqw); }
   dl > div:nth-child(3) { margin-left: calc(var(--edge) + 25.5cqw); }
@@ -25,9 +25,8 @@ const t = copy[lang].fail;
   dt code { font-size: clamp(1.6875rem, 4.6cqw, var(--t-9)); font-weight: 600; letter-spacing: -0.03em; }
   dd { flex: none; font-size: var(--t-1); font-weight: 500; }
   @media (max-width: 960px) {
-    .fail { padding-block: var(--s-9); }
     .head { grid-template-columns: minmax(0, 1fr); }
-    dl { gap: 18px; margin-top: var(--s-7); }
+    dl { margin-top: var(--s-7); }
     dl > div { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s-2); height: 100px; padding-inline: var(--s-4); }
     dl > div:nth-child(2) { margin-left: calc(var(--edge) + 6cqw); }
     dl > div:nth-child(3) { margin-left: calc(var(--edge) + 18cqw); }

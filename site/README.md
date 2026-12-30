@@ -19,7 +19,7 @@ npm run preview    # dist/ を配信して見る
 - リンク、画像、ページ内の行き先が実在するか。外部から読み込む物がないか
 - 手元のフォルダの場所など、公開してはいけない文字が入っていないか
 - 書体に入れていない文字がページに出ていないか
-- 聞く相手の表が、リポジトリの `src/router.zig` と `src/types.zig` に合っているか
+- 検索先の表が、リポジトリの `src/router.zig` と `src/types.zig` に合っているか
 
 ## 直す場所
 
@@ -29,7 +29,7 @@ npm run preview    # dist/ を配信して見る
 | 日本語と英語の文言 | `src/copy.ts` |
 | 測った数字 | `src/data/facts.json` |
 | 最初の画面の検索結果 | `src/data/samples.json` |
-| 聞く相手の表 | `src/data/routes.json` |
+| 検索先の表 | `src/data/routes.json` |
 | 色、余白、動きの時間 | `src/styles/tokens.css` |
 
 `facts.json` の値が `null` の項目は、ページに出ません。ZigXNG の数字がすべて `null` なら、節ごと消えます。

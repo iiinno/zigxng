@@ -53,8 +53,8 @@ const asked = (id: string) => routes.queries.flatMap((q, i) => (q.asks.includes(
   .count :global(b) { font-size: var(--t-11); font-weight: 850; font-stretch: 125%; line-height: .8; letter-spacing: -0.04em; margin-right: .04em; }
   .ask:has([value="0"]:checked) .count[data-q="0"], .ask:has([value="1"]:checked) .count[data-q="1"], .ask:has([value="2"]:checked) .count[data-q="2"], .ask:has([value="3"]:checked) .count[data-q="3"], .ask:has([value="4"]:checked) .count[data-q="4"] { display: block; }
 
-  /* 23 本。聞く相手だけが色の付いた帯になって右へ出る */
-  .rack { --row: 28px; --slot: 13em; --out: 7em; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 15px 0; align-content: center; background: var(--kaki); font-weight: 500; line-height: 1.4; }
+  /* 23 本。選ばれた検索先だけが色の付いた帯になって右へ出る */
+  .rack { --row: 28px; --slot: 13em; --out: 7em; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--s-4) 0; align-content: center; background: var(--kaki); font-weight: 500; line-height: 1.4; }
   .role { line-height: var(--row); }
   .group { display: grid; gap: 6px; }
   .slot { position: relative; z-index: 0; display: flex; align-items: center; height: var(--row); width: 100cqw; padding: 2px var(--s-3) 0; white-space: nowrap; transition: transform var(--d-5) var(--ease-align); }
@@ -66,14 +66,14 @@ const asked = (id: string) => routes.queries.flatMap((q, i) => (q.asks.includes(
   @media (min-width: 961px) {
     .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); min-height: 900px; }
     .text { display: flex; flex-direction: column; padding: var(--s-9) var(--s-8) var(--s-9) max(var(--gutter), calc((100vw - var(--max)) / 2)); }
-    .h { font-size: clamp(1.6875rem, 3.2cqw, 3.125rem); }
+    .h { font-size: clamp(1.6875rem, 3.6cqw - .3rem, 2.9375rem); }
     .rack { padding: var(--s-6) 0 var(--s-6) var(--s-7); }
     .count { margin-top: auto; }
   }
   @media (max-width: 960px) {
-    .text { padding: var(--s-9) var(--edge) var(--s-7); }
+    .text { padding: var(--sec) var(--edge) var(--s-7); }
     .count :global(b) { font-size: var(--t-8); }
-    .rack { --row: 26px; --slot: 10em; --out: clamp(1em, 100cqw - var(--edge) - 20.5em, 5em); grid-template-columns: 8.3em minmax(0, 1fr); padding: var(--s-6) 0 var(--s-7) var(--edge); font-size: .875rem; gap: 13px 0; }
+    .rack { --row: 26px; --slot: 10em; --out: clamp(1em, 100cqw - var(--edge) - 21.2em, 5em); grid-template-columns: 9em minmax(0, 1fr); padding: var(--s-6) 0 var(--s-7) var(--edge); font-size: .875rem; gap: var(--s-3) 0; }
     .group { gap: 5px; }
     label { padding-inline: var(--s-3); }
   }

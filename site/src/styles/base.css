@@ -23,7 +23,7 @@ a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 2px; 
 ol, ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 em, i { font-style: normal; }
-code { font-family: var(--font-mono); font-stretch: 87.5%; font-size: max(.875em, 13px); font-variant-ligatures: none; word-break: keep-all; overflow-wrap: anywhere; }
+code { font-family: var(--font-mono); font-stretch: 87.5%; font-size: max(.875em, 14px); font-variant-ligatures: none; word-break: keep-all; overflow-wrap: anywhere; }
 code span { display: inline-block; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 ::selection { background: var(--ink); color: var(--paper); }
@@ -36,10 +36,12 @@ html:not(.js) .needs-js { display: none !important; }
 
 /* 節の共通の余白と見出し */
 .wrap { padding-inline: var(--edge); }
-.sec { padding-block: var(--s-10); }
+.sec { padding-block: var(--sec); }
 .h { font-size: clamp(1.6875rem, 1.05rem + 2.1vw, var(--t-7)); font-weight: 750; font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.16; }
 .h:lang(ja) { font-weight: 800; line-height: 1.32; font-feature-settings: "palt"; }
 .body { max-width: 38em; }
+.body:lang(en) { max-width: 33em; } /* 欧文は 1 行 75 字まで */
+.body code { white-space: nowrap; } /* --urls-only を - の後で折らない */
 
 /* ボタンも帯。触れると横に動く */
 .btn { appearance: none; border: 0; font: 700 1rem/1 var(--font-sans); display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--s-5); background: var(--text); color: var(--bg); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform var(--d-1) var(--ease-align); }
@@ -47,8 +49,10 @@ html:not(.js) .needs-js { display: none !important; }
 @media (hover: hover) { .btn:hover { transform: translateX(6px); } }
 .btn:active { transform: none; }
 
-.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: transparent; }
+.link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); margin-inline: calc(-1 * var(--s-2)); font-weight: 600; text-decoration-color: transparent; }
 .link:hover { text-decoration-color: currentColor; }
+/* 文の中では行の高さを変えず、押せる範囲だけを上下に広げる */
+.body .link { display: inline; padding: var(--s-3) 0; margin: 0; text-decoration-color: currentColor; }
 
 /* コマンド。墨の地に紙の文字、右にコピーのボタン */
 .cmd { display: flex; align-items: stretch; background: var(--ink); color: var(--paper); }
@@ -60,7 +64,6 @@ html:not(.js) .needs-js { display: none !important; }
 [data-ground="ink"] .cmd { background: var(--ink-2); }
 
 @media (max-width: 960px) {
-  .sec { padding-block: var(--s-9); }
   .cmd code { font-size: .875rem; font-stretch: 75%; padding: var(--s-4) 0 var(--s-4) var(--s-4); }
   .cmd .copy { min-width: 4.5em; padding: 0 var(--s-3); min-height: 56px; }
 }

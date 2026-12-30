@@ -19,7 +19,7 @@ const other = lang === 'ja' ? 'en' : 'ja';
       <a class="link" href={partner}>Zrawl</a>
       <a class="link" href={site.base + (other === 'en' ? 'en/' : '')} lang={other} hreflang={other}>{t.nav.other}</a>
     </nav>
-    <p class="legal"><span>{t.footer.license}</span><span>{t.footer.fonts}</span><span>{t.pair.credit}</span></p>
+    <p class="legal"><span>{t.footer.license}</span><span>{t.footer.fonts}</span><span>{t.pair.credit}</span><a class="link" href={site.portfolio}>{t.footer.portfolio}</a></p>
   </div>
 </footer>
 
@@ -28,6 +28,6 @@ const other = lang === 'ja' ? 'en' : 'ja';
   .mark { color: var(--kaki); }
   .mark :global(svg) { display: block; width: 100%; height: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin-top: var(--s-6); }
-  .legal { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-top: var(--s-5); color: var(--text-2); font-size: .875rem; line-height: 1.8; }
+  .legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); margin-top: var(--s-5); color: var(--text-2); font-size: .875rem; line-height: 1.6; }
   @media (max-width: 960px) { footer { padding-block: var(--s-6) var(--s-7); } nav { gap: 0 var(--s-5); } }
 </style>
